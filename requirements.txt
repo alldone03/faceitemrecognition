@@ -1,0 +1,32 @@
+# ==============================================================================
+# Core Desktop UI (PyQt6 direkomendasikan; PyQt5 juga didukung via ui/qt_compat.py)
+# ==============================================================================
+PyQt6>=6.6.0
+
+# ==============================================================================
+# Computer Vision & Object Detection (YOLOv8)
+# ==============================================================================
+opencv-python>=4.9.0
+numpy>=1.24.0
+ultralytics>=8.1.0
+
+# ==============================================================================
+# Face Recognition (Opsional — direkomendasikan untuk akurasi produksi)
+# Jika tidak dipasang, aplikasi otomatis fallback ke OpenCV Haar + embedding ringan.
+#
+# Catatan CPU vs GPU:
+# - CPU only:
+#     pip install insightface onnxruntime
+# - NVIDIA GPU (CUDA):
+#     1) Install PyTorch CUDA terlebih dahulu (untuk YOLOv8):
+#        pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#     2) Install InsightFace + ONNX Runtime GPU:
+#        pip install insightface onnxruntime-gpu
+# ==============================================================================
+# insightface>=0.7.3
+# onnxruntime>=1.17.0
+
+# ==============================================================================
+# Testing (opsional, unit test juga bisa dijalankan langsung via unittest bawaan)
+# ==============================================================================
+pytest>=8.0.0

@@ -1,0 +1,57 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Runtime data, SQLite databases, snapshots & enrolled face images
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# AI model weights (auto-downloaded / large binaries)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+runs/
+
+# Exported reports & test video files
+detection_events.csv
+detection_events.json
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Environment variables & logs
+.env
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

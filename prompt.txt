@@ -1,0 +1,24 @@
+Bangun aplikasi desktop Python untuk deteksi/rekognisi barang yang dibawa dan pengenalan wajah orang yang membawanya (real-time dari kamera/RTSP/video file), dengan pemisahan ketat antara UI dan business logic.
+
+Arsitektur & Pemisahan Kode:
+- Gunakan arsitektur MVC atau MVP (pisahkan folder `ui/`, `core/` atau `services/`, `models/`, `workers/`, dan `config/`).
+- UI hanya menggunakan PyQt (PyQt5/PyQt6) untuk layout, kontrol, tampilan frame, dan menampilkan hasil via Signals/Slots—dilarang menaruh logika CV, inferensi model, atau akses database/file langsung di dalam kelas `QWidget`/`QMainWindow`.
+- Jalankan capture kamera dan inferensi AI di background worker (`QThread` / `QRunnable`) agar UI tetap responsif.
+
+Fitur & Logic (di lapisan terpisah):
+1. Deteksi/rekognisi barang yang dibawa (misalnya YOLO / model yang mudah di-swap via interface).
+2. Deteksi & pengenalan wajah (face detection + embedding/recognition terhadap database wajah terdaftar, termasuk status "Unknown").
+3. Asosiasi/tracking sederhana (bounding box/ID) untuk mengaitkan barang terdeteksi dengan orang terdekat/pembawa dalam frame, plus cooldown/deduplikasi log agar tidak spam.
+4. Pencatatan kejadian (timestamp, nama/ID orang, daftar barang, confidence, opsional snapshot) ke SQLite atau CSV/JSON, serta fitur export.
+
+Kebutuhan UI (PyQt):
+- Live video preview dengan overlay bounding box, label, dan FPS counter.
+- Panel kontrol: pilih sumber kamera/RTSP/file, start/stop, threshold confidence, tombol enroll/tambah wajah baru, dan filter log.
+- Tabel/riwayat kejadian real-time + preview snapshot kejadian terpilih.
+
+Deliverables (semua keperluan):
+- Struktur direktori lengkap.
+- Kode implementasi per modul (termasuk abstract interface/base class untuk detector & recognizer).
+- `requirements.txt` (jelaskan catatan instalasi GPU/CPU bila perlu).
+- Panduan singkat cara menjalankan, mendaftarkan wajah, dan mengganti model.
+- Unit test dasar untuk logic (tanpa dependensi GUI).
